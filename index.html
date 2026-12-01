@@ -1,0 +1,2907 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lista de Presentes Comercial 🎁</title>
+  
+  <!-- Open Graph para WhatsApp / redes sociais -->
+  <meta property="og:title" content="🎁 Lista de Presentes - Comercial">
+  <meta property="og:description" content="Clique no participante para ver somente as sugestões dele e deixar recados anônimos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1549465220-1a8b69716ccf?w=1200&amp;h=630&amp;fit=crop&amp;q=80">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🎁 Lista de Presentes - Comercial">
+  <meta name="twitter:description" content="Clique no participante para ver somente as sugestões dele e deixar recados anônimos.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1549465220-1a8b69716ccf?w=1200&amp;h=630&amp;fit=crop&amp;q=80">
+
+  <style>
+    :root {
+      --primary: #25D366;
+      --primary-dark: #128C7E;
+      --primary-light: #e8f5e9;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ffe600;
+      --accent-text: #212121;
+      --note-bg: #f8fafc;
+      --note-border: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* TOP BAR COMPACTA E STICKY */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    header p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      margin-top: 2px;
+    }
+
+    /* CONTROLES: BUSCA INSTANTÂNEA */
+    .controls-bar {
+      padding: 8px 14px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 2px;
+    }
+
+    /* CARROSSEL DE PARTICIPANTES COM SETAS PARA DESKTOP */
+    .nav-wrapper {
+      position: relative;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-arrow {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .nav-arrow:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .nav-arrow-left { margin-left: 8px; }
+    .nav-arrow-right { margin-right: 8px; }
+
+    .nav-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 10px;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; /* Barra sutil no Firefox */
+      scrollbar-color: #cbd5e1 transparent;
+      flex: 1;
+      cursor: grab;
+    }
+
+    .nav-chips:active {
+      cursor: grabbing;
+    }
+
+    .nav-chips::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .nav-chips::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .nav-chip {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-chip:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .nav-chip.active {
+      background: var(--primary-dark);
+      color: white;
+      border-color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(18, 140, 126, 0.35);
+    }
+
+    /* BARRA DE AVISO DE FILTRO ATIVO */
+    .filter-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e6fffa;
+      border: 1px solid #b2f5ea;
+      color: #234e52;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .btn-show-all {
+      background: white;
+      border: 1px solid #319795;
+      color: #319795;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-show-all:hover {
+      background: #319795;
+      color: white;
+    }
+
+    /* ÁREA PRINCIPAL */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* CARD DO PARTICIPANTE */
+    .person-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .person-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: white;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .person-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .person-avatar {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 4px rgba(37, 211, 102, 0.25);
+    }
+
+    .person-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .person-subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .count-badge {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .person-body {
+      padding: 14px;
+      background: #fafbfc;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* CARD DE PRODUTO */
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* BOTÕES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-meli {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-meli:hover, .btn-meli:active {
+      background: #f5d800;
+    }
+
+    .btn-amazon {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-amazon:hover, .btn-amazon:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-comment {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-comment:hover, .btn-comment:active {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .badge-store {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 7px 10px;
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+
+    /* CONTAINER DE RECADOS ANÔNIMOS EXIBIDOS */
+    .notes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .note-item {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-left: 3px solid var(--primary-dark);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .note-content {
+      flex: 1;
+      color: #1e293b;
+      word-break: break-word;
+    }
+
+    .note-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .btn-delete-note {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0 4px;
+    }
+
+    .btn-delete-note:hover {
+      color: #ef4444;
+    }
+
+    /* CAIXA DE RECADOS RETRÁTIL */
+    .comment-box {
+      margin-top: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .comment-box-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .textarea-note {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      outline: none;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .textarea-note:focus {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(18, 140, 126, 0.2);
+    }
+
+    .comment-box-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-save {
+      background: var(--primary-dark);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save:hover {
+      background: #0d6e62;
+    }
+
+    .btn-wpp {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-wpp:hover {
+      background: #1eb855;
+    }
+
+    .btn-close {
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      background: white;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* REGRAS PARA DESKTOP E TELAS LARGAS */
+    @media (min-width: 768px) {
+      main {
+        max-width: 920px;
+        padding: 24px 20px;
+      }
+
+      .controls-bar, .nav-wrapper {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      /* No desktop, 2 colunas de produtos lado a lado */
+      .product-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      header h1 {
+        font-size: 1.45rem;
+      }
+
+      .nav-chip {
+        font-size: 0.86rem;
+        padding: 8px 16px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      main, .controls-bar, .nav-wrapper {
+        max-width: 1040px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPO FIXO -->
+  <div class="top-bar">
+    <header>
+      <h1>🎁 Lista de Presentes Comercial</h1>
+      <p>Selecione um participante para ver somente as sugestões dele</p>
+    </header>
+
+    <!-- BARRA DE BUSCA -->
+    <div class="controls-bar">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar participante ou produto..." autocomplete="off">
+        <button class="btn-clear-search" id="clearSearch" onclick="clearSearchInput()" title="Limpar busca">✕</button>
+      </div>
+    </div>
+
+    <!-- CARROSSEL DE PARTICIPANTES COM SETAS DE NAVEGAÇÃO -->
+    <div class="nav-wrapper">
+      <button class="nav-arrow nav-arrow-left" id="arrowLeft" onclick="scrollNav(-280)" title="Rolar para esquerda">‹</button>
+      <nav class="nav-chips" id="navChips">
+        <button class="nav-chip active" data-target="all" onclick="selectPerson('all')">Todos</button>
+        <button class="nav-chip" data-target="lu" onclick="selectPerson('lu')">Lu</button>
+        <button class="nav-chip" data-target="lukas-r" onclick="selectPerson('lukas-r')">Lukas R</button>
+        <button class="nav-chip" data-target="luiz-v" onclick="selectPerson('luiz-v')">Luiz V</button>
+        <button class="nav-chip" data-target="kassia" onclick="selectPerson('kassia')">Kassia</button>
+        <button class="nav-chip" data-target="ivete" onclick="selectPerson('ivete')">Ivete</button>
+        <button class="nav-chip" data-target="camy" onclick="selectPerson('camy')">Camy</button>
+        <button class="nav-chip" data-target="joyce" onclick="selectPerson('joyce')">Joyce</button>
+        <button class="nav-chip" data-target="straub" onclick="selectPerson('straub')">Straub</button>
+        <button class="nav-chip" data-target="nick" onclick="selectPerson('nick')">Nick</button>
+        <button class="nav-chip" data-target="julio" onclick="selectPerson('julio')">Julio</button>
+        <button class="nav-chip" data-target="otavio" onclick="selectPerson('otavio')">Otávio</button>
+        <button class="nav-chip" data-target="leonardo" onclick="selectPerson('leonardo')">Leonardo</button>
+        <button class="nav-chip" data-target="thiago" onclick="selectPerson('thiago')">Thiago</button>
+        <button class="nav-chip" data-target="fabio" onclick="selectPerson('fabio')">Fabio</button>
+        <button class="nav-chip" data-target="lucas-f" onclick="selectPerson('lucas-f')">Lucas F</button>
+        <button class="nav-chip" data-target="patti" onclick="selectPerson('patti')">Patti</button>
+        <button class="nav-chip" data-target="matheus" onclick="selectPerson('matheus')">Matheus</button>
+        <button class="nav-chip" data-target="reinaldo" onclick="selectPerson('reinaldo')">Reinaldo</button>
+        <button class="nav-chip" data-target="joao" onclick="selectPerson('joao')">João</button>
+        <button class="nav-chip" data-target="suelen" onclick="selectPerson('suelen')">Suelen</button>
+        <button class="nav-chip" data-target="nayara" onclick="selectPerson('nayara')">Nayara</button>
+        <button class="nav-chip" data-target="felipe-f" onclick="selectPerson('felipe-f')">Felipe F</button>
+      </nav>
+      <button class="nav-arrow nav-arrow-right" id="arrowRight" onclick="scrollNav(280)" title="Rolar para direita">›</button>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <!-- AVISO DE FILTRO ATIVO -->
+    <div id="filterNotice" class="filter-notice hidden">
+      <span>Exibindo somente presentes de: <strong id="filterPersonName"></strong></span>
+      <button class="btn-show-all" onclick="selectPerson('all')">Ver Todos</button>
+    </div>
+
+    <div id="noResultsMsg" class="no-results hidden">
+      Nenhum presente encontrado para sua busca. 🔍
+    </div>
+
+    <!-- Lu -->
+    <section class="person-card" id="lu" data-person-name="Lu">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">L</span>
+          <div>
+            <h2 class="person-name">Lu</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">3 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-lu-1" data-person="Lu" data-title="Campari">
+          <div class="product-main">
+            <div class="product-title">Campari</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/18zn8si" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lu-1')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lu-1"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lu-1">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lu-1" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lu-1')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lu-1', 'Campari', 'Lu')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lu-1')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-lu-2" data-person="Lu" data-title="Aperol">
+          <div class="product-main">
+            <div class="product-title">Aperol</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1JR3Gh8" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lu-2')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lu-2"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lu-2">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lu-2" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lu-2')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lu-2', 'Aperol', 'Lu')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lu-2')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-lu-3" data-person="Lu" data-title="Camiseta do Athletico G">
+          <div class="product-main">
+            <div class="product-title">Camiseta do Athletico G</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1Q9afGH" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lu-3')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lu-3"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lu-3">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lu-3" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lu-3')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lu-3', 'Camiseta do Athletico G', 'Lu')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lu-3')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lukas R -->
+    <section class="person-card" id="lukas-r" data-person-name="Lukas R">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">L</span>
+          <div>
+            <h2 class="person-name">Lukas R</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-lukas-r-4" data-person="Lukas R" data-title="Campari">
+          <div class="product-main">
+            <div class="product-title">Campari</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/18zn8si" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lukas-r-4')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lukas-r-4"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lukas-r-4">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lukas-r-4" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lukas-r-4')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lukas-r-4', 'Campari', 'Lukas R')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lukas-r-4')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-lukas-r-5" data-person="Lukas R" data-title="Aperol">
+          <div class="product-main">
+            <div class="product-title">Aperol</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1JR3Gh8" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lukas-r-5')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lukas-r-5"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lukas-r-5">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lukas-r-5" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lukas-r-5')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lukas-r-5', 'Aperol', 'Lukas R')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lukas-r-5')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luiz V -->
+    <section class="person-card" id="luiz-v" data-person-name="Luiz V">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">L</span>
+          <div>
+            <h2 class="person-name">Luiz V</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-luiz-v-6" data-person="Luiz V" data-title="Camiseta">
+          <div class="product-main">
+            <div class="product-title">Camiseta</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/33P4KN9" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-luiz-v-6')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-luiz-v-6"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-luiz-v-6">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-luiz-v-6" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-luiz-v-6')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-luiz-v-6', 'Camiseta', 'Luiz V')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-luiz-v-6')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-luiz-v-7" data-person="Luiz V" data-title="Bermuda">
+          <div class="product-main">
+            <div class="product-title">Bermuda</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2nkgzTw" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-luiz-v-7')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-luiz-v-7"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-luiz-v-7">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-luiz-v-7" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-luiz-v-7')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-luiz-v-7', 'Bermuda', 'Luiz V')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-luiz-v-7')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kassia -->
+    <section class="person-card" id="kassia" data-person-name="Kassia">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">K</span>
+          <div>
+            <h2 class="person-name">Kassia</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-kassia-8" data-person="Kassia" data-title="T&#234;nis Off White 36">
+          <div class="product-main">
+            <div class="product-title">T&#234;nis Off White 36</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1nrhDrZ" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-kassia-8')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-kassia-8"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-kassia-8">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-kassia-8" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-kassia-8')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-kassia-8', 'Tênis Off White 36', 'Kassia')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-kassia-8')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-kassia-9" data-person="Kassia" data-title="Bolsa de ombro preta">
+          <div class="product-main">
+            <div class="product-title">Bolsa de ombro preta</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1KgakxA" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-kassia-9')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-kassia-9"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-kassia-9">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-kassia-9" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-kassia-9')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-kassia-9', 'Bolsa de ombro preta', 'Kassia')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-kassia-9')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ivete -->
+    <section class="person-card" id="ivete" data-person-name="Ivete">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">I</span>
+          <div>
+            <h2 class="person-name">Ivete</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">3 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-ivete-10" data-person="Ivete" data-title="Choc Berry">
+          <div class="product-main">
+            <div class="product-title">Choc Berry</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2fjJgok" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-ivete-10')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-ivete-10"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-ivete-10">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-ivete-10" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-ivete-10')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-ivete-10', 'Choc Berry', 'Ivete')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-ivete-10')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-ivete-11" data-person="Ivete" data-title="Joelheira para v&#244;lei">
+          <div class="product-main">
+            <div class="product-title">Joelheira para v&#244;lei</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2W44hAk" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-ivete-11')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-ivete-11"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-ivete-11">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-ivete-11" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-ivete-11')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-ivete-11', 'Joelheira para vôlei', 'Ivete')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-ivete-11')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-ivete-12" data-person="Ivete" data-title="Munhequeira para v&#244;lei">
+          <div class="product-main">
+            <div class="product-title">Munhequeira para v&#244;lei</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1HPPmDv" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-ivete-12')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-ivete-12"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-ivete-12">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-ivete-12" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-ivete-12')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-ivete-12', 'Munhequeira para vôlei', 'Ivete')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-ivete-12')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Camy -->
+    <section class="person-card" id="camy" data-person-name="Camy">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">C</span>
+          <div>
+            <h2 class="person-name">Camy</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-camy-13" data-person="Camy" data-title="Rel&#243;gio prata">
+          <div class="product-main">
+            <div class="product-title">Rel&#243;gio prata</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/13puC63" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-camy-13')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-camy-13"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-camy-13">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-camy-13" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-camy-13')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-camy-13', 'Relógio prata', 'Camy')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-camy-13')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-camy-14" data-person="Camy" data-title="T&#234;nis preto 36">
+          <div class="product-main">
+            <div class="product-title">T&#234;nis preto 36</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/313hYNe" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-camy-14')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-camy-14"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-camy-14">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-camy-14" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-camy-14')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-camy-14', 'Tênis preto 36', 'Camy')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-camy-14')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Joyce -->
+    <section class="person-card" id="joyce" data-person-name="Joyce">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">J</span>
+          <div>
+            <h2 class="person-name">Joyce</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">3 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-joyce-15" data-person="Joyce" data-title="Lily O Botic&#225;rio">
+          <div class="product-main">
+            <div class="product-title">Lily O Botic&#225;rio</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1JgyWDD" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-joyce-15')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-joyce-15"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-joyce-15">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-joyce-15" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-joyce-15')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-joyce-15', 'Lily O Boticário', 'Joyce')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-joyce-15')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-joyce-16" data-person="Joyce" data-title="Sand&#225;lia Bebec&#234; vermelha 36">
+          <div class="product-main">
+            <div class="product-title">Sand&#225;lia Bebec&#234; vermelha 36</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2StN3Gm" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-joyce-16')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-joyce-16"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-joyce-16">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-joyce-16" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-joyce-16')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-joyce-16', 'Sandália Bebecê vermelha 36', 'Joyce')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-joyce-16')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-joyce-17" data-person="Joyce" data-title="Rel&#243;gio dourado">
+          <div class="product-main">
+            <div class="product-title">Rel&#243;gio dourado</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1RrKrET" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-joyce-17')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-joyce-17"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-joyce-17">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-joyce-17" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-joyce-17')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-joyce-17', 'Relógio dourado', 'Joyce')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-joyce-17')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Straub -->
+    <section class="person-card" id="straub" data-person-name="Straub">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">S</span>
+          <div>
+            <h2 class="person-name">Straub</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">4 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-straub-18" data-person="Straub" data-title="Camisa Havaiana M">
+          <div class="product-main">
+            <div class="product-title">Camisa Havaiana M</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2SA8Lzw" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-straub-18')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-straub-18"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-straub-18">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-straub-18" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-straub-18')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-straub-18', 'Camisa Havaiana M', 'Straub')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-straub-18')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-straub-19" data-person="Straub" data-title="Camisa Polo M">
+          <div class="product-main">
+            <div class="product-title">Camisa Polo M</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1FbDRMf" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-straub-19')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-straub-19"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-straub-19">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-straub-19" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-straub-19')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-straub-19', 'Camisa Polo M', 'Straub')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-straub-19')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-straub-20" data-person="Straub" data-title="JBL Go">
+          <div class="product-main">
+            <div class="product-title">JBL Go</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/18TAfGZ" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-straub-20')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-straub-20"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-straub-20">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-straub-20" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-straub-20')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-straub-20', 'JBL Go', 'Straub')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-straub-20')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-straub-21" data-person="Straub" data-title="Homem Natura">
+          <div class="product-main">
+            <div class="product-title">Homem Natura</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1bGpVQc" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-straub-21')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-straub-21"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-straub-21">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-straub-21" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-straub-21')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-straub-21', 'Homem Natura', 'Straub')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-straub-21')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nick -->
+    <section class="person-card" id="nick" data-person-name="Nick">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">N</span>
+          <div>
+            <h2 class="person-name">Nick</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">1 item</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-nick-22" data-person="Nick" data-title="Whisky">
+          <div class="product-main">
+            <div class="product-title">Whisky</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2hmSp3v" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-nick-22')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-nick-22"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-nick-22">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-nick-22" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-nick-22')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-nick-22', 'Whisky', 'Nick')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-nick-22')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Julio -->
+    <section class="person-card" id="julio" data-person-name="Julio">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">J</span>
+          <div>
+            <h2 class="person-name">Julio</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">1 item</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-julio-23" data-person="Julio" data-title="Camisa de linho branca XG">
+          <div class="product-main">
+            <div class="product-title">Camisa de linho branca XG</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2eBUgH5" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-julio-23')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-julio-23"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-julio-23">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-julio-23" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-julio-23')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-julio-23', 'Camisa de linho branca XG', 'Julio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-julio-23')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Otávio -->
+    <section class="person-card" id="otavio" data-person-name="Otávio">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">O</span>
+          <div>
+            <h2 class="person-name">Otávio</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">6 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-otavio-24" data-person="Otávio" data-title="Camisa de linho branca">
+          <div class="product-main">
+            <div class="product-title">Camisa de linho branca</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2VUMi1K" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-24')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-24"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-24">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-24" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-24')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-24', 'Camisa de linho branca', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-24')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-otavio-25" data-person="Otávio" data-title="Camisa de linho preta">
+          <div class="product-main">
+            <div class="product-title">Camisa de linho preta</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2HCANG8" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-25')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-25"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-25">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-25" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-25')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-25', 'Camisa de linho preta', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-25')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-otavio-26" data-person="Otávio" data-title="Chinelo Nike">
+          <div class="product-main">
+            <div class="product-title">Chinelo Nike</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1Y3jnMu" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-26')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-26"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-26">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-26" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-26')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-26', 'Chinelo Nike', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-26')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-otavio-27" data-person="Otávio" data-title="Chinelo Adidas">
+          <div class="product-main">
+            <div class="product-title">Chinelo Adidas</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2kBRrsB" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-27')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-27"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-27">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-27" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-27')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-27', 'Chinelo Adidas', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-27')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-otavio-28" data-person="Otávio" data-title="Chinelo Puma">
+          <div class="product-main">
+            <div class="product-title">Chinelo Puma</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1uZEvwo" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-28')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-28"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-28">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-28" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-28')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-28', 'Chinelo Puma', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-28')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-otavio-29" data-person="Otávio" data-title="Cal&#231;&#227;o Athletico">
+          <div class="product-main">
+            <div class="product-title">Cal&#231;&#227;o Athletico</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1qYvTcJ" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-otavio-29')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-otavio-29"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-otavio-29">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-otavio-29" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-otavio-29')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-otavio-29', 'Calção Athletico', 'Otávio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-otavio-29')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leonardo -->
+    <section class="person-card" id="leonardo" data-person-name="Leonardo">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">L</span>
+          <div>
+            <h2 class="person-name">Leonardo</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">3 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-leonardo-30" data-person="Leonardo" data-title="Whisky">
+          <div class="product-main">
+            <div class="product-title">Whisky</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2hmSp3v" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-leonardo-30')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-leonardo-30"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-leonardo-30">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-leonardo-30" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-leonardo-30')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-leonardo-30', 'Whisky', 'Leonardo')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-leonardo-30')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-leonardo-31" data-person="Leonardo" data-title="Produto do Athletico">
+          <div class="product-main">
+            <div class="product-title">Produto do Athletico</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2tVF1xP" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-leonardo-31')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-leonardo-31"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-leonardo-31">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-leonardo-31" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-leonardo-31')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-leonardo-31', 'Produto do Athletico', 'Leonardo')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-leonardo-31')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-leonardo-32" data-person="Leonardo" data-title="Cal&#231;&#227;o esportivo">
+          <div class="product-main">
+            <div class="product-title">Cal&#231;&#227;o esportivo</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2Yut1R6" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-leonardo-32')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-leonardo-32"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-leonardo-32">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-leonardo-32" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-leonardo-32')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-leonardo-32', 'Calção esportivo', 'Leonardo')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-leonardo-32')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thiago -->
+    <section class="person-card" id="thiago" data-person-name="Thiago">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">T</span>
+          <div>
+            <h2 class="person-name">Thiago</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">6 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-thiago-33" data-person="Thiago" data-title="Whisky Gentleman">
+          <div class="product-main">
+            <div class="product-title">Whisky Gentleman</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1CrUsVE" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-33')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-33"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-33">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-33" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-33')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-33', 'Whisky Gentleman', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-33')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-thiago-34" data-person="Thiago" data-title="Jack Daniels Single Malt">
+          <div class="product-main">
+            <div class="product-title">Jack Daniels Single Malt</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1TcCbM8" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-34')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-34"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-34">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-34" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-34')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-34', 'Jack Daniels Single Malt', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-34')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-thiago-35" data-person="Thiago" data-title="Woodford Reserve">
+          <div class="product-main">
+            <div class="product-title">Woodford Reserve</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2GN75Bf" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-35')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-35"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-35">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-35" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-35')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-35', 'Woodford Reserve', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-35')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-thiago-36" data-person="Thiago" data-title="&#211;culos Chilli Beans">
+          <div class="product-main">
+            <div class="product-title">&#211;culos Chilli Beans</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/11umu7Q" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-36')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-36"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-36">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-36" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-36')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-36', 'Óculos Chilli Beans', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-36')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-thiago-37" data-person="Thiago" data-title="Rel&#243;gio malha de a&#231;o">
+          <div class="product-main">
+            <div class="product-title">Rel&#243;gio malha de a&#231;o</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1SpcAun" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-37')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-37"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-37">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-37" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-37')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-37', 'Relógio malha de aço', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-37')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-thiago-38" data-person="Thiago" data-title="Camiseta algod&#227;o eg&#237;pcio">
+          <div class="product-main">
+            <div class="product-title">Camiseta algod&#227;o eg&#237;pcio</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1oPdXGH" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-thiago-38')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-thiago-38"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-thiago-38">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-thiago-38" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-thiago-38')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-thiago-38', 'Camiseta algodão egípcio', 'Thiago')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-thiago-38')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fabio -->
+    <section class="person-card" id="fabio" data-person-name="Fabio">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">F</span>
+          <div>
+            <h2 class="person-name">Fabio</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-fabio-39" data-person="Fabio" data-title="Camisa Polo G">
+          <div class="product-main">
+            <div class="product-title">Camisa Polo G</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1oGoyRR" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-fabio-39')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-fabio-39"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-fabio-39">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-fabio-39" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-fabio-39')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-fabio-39', 'Camisa Polo G', 'Fabio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-fabio-39')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-fabio-40" data-person="Fabio" data-title="Camiseta">
+          <div class="product-main">
+            <div class="product-title">Camiseta</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2YfzoX9" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-fabio-40')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-fabio-40"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-fabio-40">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-fabio-40" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-fabio-40')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-fabio-40', 'Camiseta', 'Fabio')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-fabio-40')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lucas F -->
+    <section class="person-card" id="lucas-f" data-person-name="Lucas F">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">L</span>
+          <div>
+            <h2 class="person-name">Lucas F</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-lucas-f-41" data-person="Lucas F" data-title="Cal&#231;ado 41">
+          <div class="product-main">
+            <div class="product-title">Cal&#231;ado 41</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1Y6xyu4" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lucas-f-41')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lucas-f-41"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lucas-f-41">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lucas-f-41" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lucas-f-41')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lucas-f-41', 'Calçado 41', 'Lucas F')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lucas-f-41')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-lucas-f-42" data-person="Lucas F" data-title="Camisa G">
+          <div class="product-main">
+            <div class="product-title">Camisa G</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2t9VWRY" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-lucas-f-42')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-lucas-f-42"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-lucas-f-42">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-lucas-f-42" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-lucas-f-42')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-lucas-f-42', 'Camisa G', 'Lucas F')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-lucas-f-42')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patti -->
+    <section class="person-card" id="patti" data-person-name="Patti">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">P</span>
+          <div>
+            <h2 class="person-name">Patti</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-patti-43" data-person="Patti" data-title="Sand&#225;lia tira preta 37">
+          <div class="product-main">
+            <div class="product-title">Sand&#225;lia tira preta 37</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2okFZ1r" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-patti-43')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-patti-43"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-patti-43">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-patti-43" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-patti-43')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-patti-43', 'Sandália tira preta 37', 'Patti')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-patti-43')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-patti-44" data-person="Patti" data-title="Colar Riviera dourado">
+          <div class="product-main">
+            <div class="product-title">Colar Riviera dourado</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2r9BXt7" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-patti-44')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-patti-44"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-patti-44">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-patti-44" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-patti-44')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-patti-44', 'Colar Riviera dourado', 'Patti')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-patti-44')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matheus -->
+    <section class="person-card" id="matheus" data-person-name="Matheus">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">M</span>
+          <div>
+            <h2 class="person-name">Matheus</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">1 item</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-matheus-45" data-person="Matheus" data-title="Whisky">
+          <div class="product-main">
+            <div class="product-title">Whisky</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2hmSp3v" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-matheus-45')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-matheus-45"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-matheus-45">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-matheus-45" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-matheus-45')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-matheus-45', 'Whisky', 'Matheus')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-matheus-45')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reinaldo -->
+    <section class="person-card" id="reinaldo" data-person-name="Reinaldo">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">R</span>
+          <div>
+            <h2 class="person-name">Reinaldo</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-reinaldo-46" data-person="Reinaldo" data-title="Camisa do Athletico M">
+          <div class="product-main">
+            <div class="product-title">Camisa do Athletico M</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2A7WBwN" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-reinaldo-46')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-reinaldo-46"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-reinaldo-46">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-reinaldo-46" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-reinaldo-46')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-reinaldo-46', 'Camisa do Athletico M', 'Reinaldo')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-reinaldo-46')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-reinaldo-47" data-person="Reinaldo" data-title="Item do Athletico M">
+          <div class="product-main">
+            <div class="product-title">Item do Athletico M</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2tVF1xP" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-reinaldo-47')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-reinaldo-47"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-reinaldo-47">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-reinaldo-47" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-reinaldo-47')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-reinaldo-47', 'Item do Athletico M', 'Reinaldo')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-reinaldo-47')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- João -->
+    <section class="person-card" id="joao" data-person-name="João">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">J</span>
+          <div>
+            <h2 class="person-name">João</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">1 item</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-joao-48" data-person="João" data-title="Pijama manga curta com bermuda">
+          <div class="product-main">
+            <div class="product-title">Pijama manga curta com bermuda</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/23qfZNN" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-joao-48')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-joao-48"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-joao-48">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-joao-48" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-joao-48')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-joao-48', 'Pijama manga curta com bermuda', 'João')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-joao-48')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suelen -->
+    <section class="person-card" id="suelen" data-person-name="Suelen">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">S</span>
+          <div>
+            <h2 class="person-name">Suelen</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-suelen-49" data-person="Suelen" data-title="Escova Secadora Mondial">
+          <div class="product-main">
+            <div class="product-title">Escova Secadora Mondial</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2sqmeA6" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-suelen-49')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-suelen-49"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-suelen-49">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-suelen-49" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-suelen-49')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-suelen-49', 'Escova Secadora Mondial', 'Suelen')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-suelen-49')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-suelen-50" data-person="Suelen" data-title="Havaianas personalizada">
+          <div class="product-main">
+            <div class="product-title">Havaianas personalizada</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1kCAWzM" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-suelen-50')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-suelen-50"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-suelen-50">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-suelen-50" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-suelen-50')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-suelen-50', 'Havaianas personalizada', 'Suelen')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-suelen-50')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nayara -->
+    <section class="person-card" id="nayara" data-person-name="Nayara">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">N</span>
+          <div>
+            <h2 class="person-name">Nayara</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">4 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-nayara-51" data-person="Nayara" data-title="Kit Creamy pele oleosa">
+          <div class="product-main">
+            <div class="product-title">Kit Creamy pele oleosa</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/136dfSg" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-nayara-51')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-nayara-51"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-nayara-51">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-nayara-51" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-nayara-51')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-nayara-51', 'Kit Creamy pele oleosa', 'Nayara')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-nayara-51')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-nayara-52" data-person="Nayara" data-title="Pijama de cetim M">
+          <div class="product-main">
+            <div class="product-title">Pijama de cetim M</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2oEX9zF" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-nayara-52')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-nayara-52"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-nayara-52">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-nayara-52" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-nayara-52')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-nayara-52', 'Pijama de cetim M', 'Nayara')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-nayara-52')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-nayara-53" data-person="Nayara" data-title="Vale-presente Renner">
+          <div class="product-main">
+            <div class="product-title">Vale-presente Renner</div>
+            <div class="product-actions">
+              <span class="badge-store">🏬 Comprar em loja física / online</span>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-nayara-53')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-nayara-53"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-nayara-53">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-nayara-53" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-nayara-53')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-nayara-53', 'Vale-presente Renner', 'Nayara')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-nayara-53')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-nayara-54" data-person="Nayara" data-title="Vale-presente Zara">
+          <div class="product-main">
+            <div class="product-title">Vale-presente Zara</div>
+            <div class="product-actions">
+              <span class="badge-store">🏬 Comprar em loja física / online</span>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-nayara-54')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-nayara-54"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-nayara-54">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-nayara-54" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-nayara-54')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-nayara-54', 'Vale-presente Zara', 'Nayara')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-nayara-54')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Felipe F -->
+    <section class="person-card" id="felipe-f" data-person-name="Felipe F">
+      <div class="person-header">
+        <div class="person-info">
+          <span class="person-avatar">F</span>
+          <div>
+            <h2 class="person-name">Felipe F</h2>
+            <span class="person-subtitle">Sugestões de presentes</span>
+          </div>
+        </div>
+        <div class="person-meta">
+          <span class="badge count-badge">2 itens</span>
+        </div>
+      </div>
+      <div class="person-body">
+        <div class="product-list">
+        <div class="product-card" id="prod-felipe-f-55" data-person="Felipe F" data-title="Shorts academia">
+          <div class="product-main">
+            <div class="product-title">Shorts academia</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/1HvwRXb" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-felipe-f-55')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-felipe-f-55"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-felipe-f-55">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-felipe-f-55" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-felipe-f-55')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-felipe-f-55', 'Shorts academia', 'Felipe F')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-felipe-f-55')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card" id="prod-felipe-f-56" data-person="Felipe F" data-title="Shorts praia">
+          <div class="product-main">
+            <div class="product-title">Shorts praia</div>
+            <div class="product-actions">
+              <a class="btn btn-meli" href="https://meli.la/2S64dv8" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+              <button class="btn btn-comment" onclick="toggleCommentBox('prod-felipe-f-56')">
+                <span class="icon">💬</span> <span class="btn-text">Recado Anônimo</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Lista de Recados Anônimos Exibidos -->
+          <div class="notes-container hidden" id="notes-prod-felipe-f-56"></div>
+
+          <!-- Caixa para Deixar Recado Anônimo -->
+          <div class="comment-box hidden" id="box-prod-felipe-f-56">
+            <div class="comment-box-title">💬 Novo Recado Anônimo</div>
+            <div class="comment-box-sub">Deixe uma dica de tamanho, cor ou sugestão (sem se identificar).</div>
+            <textarea class="textarea-note" id="text-prod-felipe-f-56" rows="2" placeholder="Digite seu recado anônimo..."></textarea>
+            <div class="comment-box-footer">
+              <button class="btn-save" onclick="saveAnonymousNote('prod-felipe-f-56')">Salvar Recado</button>
+              <button class="btn-wpp" onclick="shareNoteOnWhatsApp('prod-felipe-f-56', 'Shorts praia', 'Felipe F')">Avisar no WhatsApp 📲</button>
+              <button class="btn-close" onclick="toggleCommentBox('prod-felipe-f-56')">Fechar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Amigo Secreto Comercial • Recados anônimos gravados no navegador
+  </footer>
+
+  <a href="#" class="back-top" id="backToTop" title="Voltar ao topo">↑</a>
+
+  <script>
+    const STORAGE_KEY = 'amigo_secreto_recados_anonimos';
+    let currentFilter = 'all';
+
+    function getNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+
+        const notes = JSON.parse(raw);
+        if (!notes || typeof notes !== 'object' || Array.isArray(notes)) {
+          throw new Error('Formato de recados inválido.');
+        }
+        return notes;
+      } catch (error) {
+        console.error('Erro ao carregar recados', error);
+        alert('Não foi possível carregar os recados salvos neste navegador.');
+        return null;
+      }
+    }
+
+    function saveNotes(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        return true;
+      } catch (error) {
+        console.error('Erro ao salvar recados', error);
+        alert('Não foi possível salvar o recado neste navegador.');
+        return false;
+      }
+    }
+
+    // FILTRO: SELECIONAR PARTICIPANTE OU "TODOS"
+    function selectPerson(personId) {
+      currentFilter = personId;
+
+      // Atualiza chips ativos
+      document.querySelectorAll('.nav-chip').forEach(chip => {
+        const target = chip.getAttribute('data-target');
+        chip.classList.toggle('active', target === personId);
+      });
+
+      // Rola o chip até ficar visível
+      const activeChip = Array.from(document.querySelectorAll('.nav-chip'))
+        .find(chip => chip.getAttribute('data-target') === personId);
+      if (activeChip) {
+        activeChip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      const notice = document.getElementById('filterNotice');
+      const filterNameSpan = document.getElementById('filterPersonName');
+      const targetCard = personId === 'all'
+        ? document.querySelector('.person-card')
+        : document.getElementById(personId);
+
+      if (personId === 'all') {
+        if (notice) notice.classList.add('hidden');
+      } else {
+        if (notice && filterNameSpan) {
+          filterNameSpan.textContent = targetCard
+            ? targetCard.getAttribute('data-person-name') || ''
+            : '';
+          notice.classList.remove('hidden');
+        }
+      }
+
+      applySearchFilter();
+
+      const topBar = document.querySelector('.top-bar');
+      if (targetCard) {
+        const top = targetCard.getBoundingClientRect().top + window.scrollY
+          - (topBar ? topBar.offsetHeight : 0) - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ROLAGEM DO CARROSSEL DE NOMES (SETAS E ARRASTO)
+    const navChips = document.getElementById('navChips');
+    const arrowLeft = document.getElementById('arrowLeft');
+    const arrowRight = document.getElementById('arrowRight');
+
+    function scrollNav(amount) {
+      if (navChips) {
+        navChips.scrollBy({ left: amount, behavior: 'smooth' });
+      }
+    }
+
+    // DRAG TO SCROLL COM MOUSE (DESKTOP)
+    let isDown = false;
+    let startX, scrollLeftVal;
+
+    if (navChips) {
+      navChips.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - navChips.offsetLeft;
+        scrollLeftVal = navChips.scrollLeft;
+      });
+
+      navChips.addEventListener('mouseleave', () => isDown = false);
+      navChips.addEventListener('mouseup', () => isDown = false);
+
+      navChips.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - navChips.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        navChips.scrollLeft = scrollLeftVal - walk;
+      });
+
+      // Suporte à roda do mouse
+      navChips.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          navChips.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    // TOGGLE CAIXA DE RECADOS
+    function toggleCommentBox(prodId) {
+      const box = document.getElementById('box-' + prodId);
+      if (box) {
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          const txt = document.getElementById('text-' + prodId);
+          if (txt) txt.focus();
+        }
+      }
+    }
+
+    // SALVAR RECADO ANÔNIMO (COM DATA E HORA)
+    function saveAnonymousNote(prodId) {
+      const textInput = document.getElementById('text-' + prodId);
+      const text = textInput ? textInput.value.trim() : '';
+
+      if (!text) {
+        alert('Por favor, digite o recado antes de salvar.');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR');
+      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const fullTimestamp = dateStr + ' às ' + timeStr;
+
+      const allNotes = getNotes();
+      if (!allNotes) return;
+      if (!allNotes[prodId]) allNotes[prodId] = [];
+
+      allNotes[prodId].push({
+        text: text,
+        timestamp: fullTimestamp,
+        id: Date.now()
+      });
+
+      if (!saveNotes(allNotes)) return;
+      renderAllNotes();
+
+      // Limpa e fecha
+      textInput.value = '';
+      const box = document.getElementById('box-' + prodId);
+      if (box) box.classList.add('hidden');
+    }
+
+    // EXCLUIR RECADO ESPECÍFICO
+    function deleteNote(prodId, noteId) {
+      if (!confirm('Deseja apagar este recado anônimo?')) return;
+      const allNotes = getNotes();
+      if (allNotes && allNotes[prodId]) {
+        allNotes[prodId] = allNotes[prodId].filter(n => n.id !== noteId);
+        if (allNotes[prodId].length === 0) delete allNotes[prodId];
+        if (!saveNotes(allNotes)) return;
+        renderAllNotes();
+      }
+    }
+
+    // RENDERIZAR RECADOS
+    function renderAllNotes() {
+      const allNotes = getNotes();
+      if (!allNotes) return;
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        const prodId = card.id;
+        const notes = Array.isArray(allNotes[prodId]) ? allNotes[prodId] : [];
+        const container = document.getElementById('notes-' + prodId);
+
+        if (!container) return;
+
+        container.classList.toggle('hidden', notes.length === 0);
+        container.replaceChildren();
+
+        notes.forEach(note => {
+          const item = document.createElement('div');
+          item.className = 'note-item';
+
+          const content = document.createElement('div');
+          content.className = 'note-content';
+
+          const text = document.createElement('span');
+          text.textContent = '💬 "' + String(note.text || '') + '"';
+
+          const date = document.createElement('span');
+          date.className = 'note-date';
+          date.textContent = 'Enviado em ' + String(note.timestamp || '');
+
+          content.append(text, date);
+
+          const deleteButton = document.createElement('button');
+          deleteButton.className = 'btn-delete-note';
+          deleteButton.type = 'button';
+          deleteButton.title = 'Apagar recado';
+          deleteButton.setAttribute('aria-label', 'Apagar recado anônimo');
+          deleteButton.textContent = '✕';
+          deleteButton.addEventListener('click', () => deleteNote(prodId, note.id));
+
+          item.append(content, deleteButton);
+          container.appendChild(item);
+        });
+      });
+    }
+
+    // AVISAR NO WHATSAPP COM RECADO ANÔNIMO
+    function shareNoteOnWhatsApp(prodId, prodTitle, personName) {
+      const textInput = document.getElementById('text-' + prodId);
+      const text = textInput && textInput.value.trim() ? textInput.value.trim() : 'Confira uma dica/recado sobre o presente!';
+
+      const now = new Date();
+      const timeStr = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      let msg = '🎁 *Amigo Secreto - Recado Anônimo*\n';
+      msg += '👤 *Para a lista de:* ' + personName + '\n';
+      msg += '📦 *Presente:* ' + prodTitle + '\n';
+      msg += '💬 *Recado:* "' + text + '"\n';
+      msg += '🕒 *Enviado em:* ' + timeStr;
+
+      const url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    }
+
+    // BUSCA RÁPIDA
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    const noResults = document.getElementById('noResultsMsg');
+
+    function applySearchFilter() {
+      const query = searchInput.value.toLowerCase().trim();
+      clearBtn.style.display = query ? 'block' : 'none';
+
+      let anyVisible = false;
+
+      document.querySelectorAll('.person-card').forEach(card => {
+        const personName = (card.getAttribute('data-person-name') || '').toLowerCase();
+        const isSelected = currentFilter === 'all' || card.id === currentFilter;
+        let hasVisibleProduct = false;
+
+        card.querySelectorAll('.product-card').forEach(prod => {
+          const title = (prod.getAttribute('data-title') || '').toLowerCase();
+          const matchesQuery = !query || personName.includes(query) || title.includes(query);
+          const visible = isSelected && matchesQuery;
+          prod.style.display = visible ? '' : 'none';
+          if (visible) hasVisibleProduct = true;
+        });
+
+        if (hasVisibleProduct) {
+          card.style.display = '';
+          anyVisible = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', anyVisible);
+      }
+    }
+
+    searchInput.addEventListener('input', applySearchFilter);
+
+    function clearSearchInput() {
+      searchInput.value = '';
+      applySearchFilter();
+    }
+
+    // BOTÃO VOLTAR AO TOPO
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    // INICIALIZAÇÃO
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllNotes();
+    });
+  </script>
+</body>
+</html>
